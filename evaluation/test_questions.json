@@ -1,0 +1,93 @@
+[
+  {
+    "id": "q1",
+    "company_name": "Apple",
+    "financial_year": "2026",
+    "question": "What were Apple's total net sales in 2026 and how much did they change compared to 2025?",
+    "ground_truth_answer": "Apple's total net sales in 2026 were $478,834 million, representing a 15% increase compared to $416,161 million in 2025.",
+    "relevant_pages": [29, 35, 42],
+    "ground_truth_contexts": [
+      "Total net sales $ 478,834 15 % $ 416,161 6 % $ 391,035"
+    ]
+  },
+  {
+    "id": "q2",
+    "company_name": "Apple",
+    "financial_year": "2026",
+    "question": "What drove the increase in iPhone net sales during 2026?",
+    "ground_truth_answer": "iPhone net sales increased to $254,098 million in 2026 (up 21% from $209,586 million in 2025) due to higher net sales of Pro models.",
+    "relevant_pages": [29, 42],
+    "ground_truth_contexts": [
+      "iPhone net sales increased during 2026 compared to 2025 due to higher net sales of Pro models."
+    ]
+  },
+  {
+    "id": "q3",
+    "company_name": "Apple",
+    "financial_year": "2026",
+    "question": "What was Apple's total gross margin percentage in 2026 compared to 2025?",
+    "ground_truth_answer": "Apple's total gross margin percentage in 2026 was 48.8% ($233,602 million), up from 46.9% ($195,201 million) in 2025.",
+    "relevant_pages": [30, 35],
+    "ground_truth_contexts": [
+      "Total gross margin $ 233,602 $ 195,201 $ 180,683",
+      "Total gross margin percentage 48.8% 46.9% 46.2%"
+    ]
+  },
+  {
+    "id": "q4",
+    "company_name": "Apple",
+    "financial_year": "2026",
+    "question": "What were Apple's effective tax rate and provision for income taxes in 2026, and why did the rate increase over 2025?",
+    "ground_truth_answer": "In 2026, Apple's provision for income taxes was $27,062 million and its effective tax rate was 17.0%, higher than 15.6% in 2025 primarily due to a higher effective tax rate on foreign earnings, December 2024 Treasury foreign currency loss regulations, and Q1 2025 foreign currency revaluations related to the State Aid Decision.",
+    "relevant_pages": [31, 35],
+    "ground_truth_contexts": [
+      "Provision for income taxes $ 27,062 $ 20,719 $ 29,749 Effective tax rate 17.0% 15.6% 24.1%"
+    ]
+  },
+  {
+    "id": "q5",
+    "company_name": "Apple",
+    "financial_year": "2026",
+    "question": "How much did Apple spend on Research and development in 2026 compared to 2025?",
+    "ground_truth_answer": "Apple's Research and development expenses were $45,765 million in 2026 compared to $34,550 million in 2025.",
+    "relevant_pages": [35],
+    "ground_truth_contexts": [
+      "Research and development 45,765 34,550 31,370"
+    ]
+  },
+  {
+    "id": "q6",
+    "company_name": "Apple",
+    "financial_year": "2026",
+    "question": "What was Apple's net income for the fiscal year ended September 26, 2026?",
+    "ground_truth_answer": "Apple's net income for the fiscal year ended September 26, 2026 was $132,175 million, compared to $112,010 million in 2025.",
+    "relevant_pages": [35],
+    "ground_truth_contexts": [
+      "Net income $ 132,175 $ 112,010 $ 93,736"
+    ]
+  },
+  {
+    "id": "q7",
+    "company_name": "Apple",
+    "financial_year": "2026",
+    "question": "What were Apple's total assets and cash and cash equivalents as of September 26, 2026?",
+    "ground_truth_answer": "As of September 26, 2026, Apple's total assets were $404,548 million and cash and cash equivalents were $36,305 million.",
+    "relevant_pages": [37],
+    "ground_truth_contexts": [
+      "Cash and cash equivalents $ 36,305 $ 35,934",
+      "Total assets $ 404,548 $ 359,241"
+    ]
+  },
+  {
+    "id": "q8",
+    "company_name": "Apple",
+    "financial_year": "2026",
+    "question": "What were Services net sales and Services gross margin percentage in 2026?",
+    "ground_truth_answer": "Services net sales in 2026 were $123,301 million (up 13% from $109,158 million in 2025), and Services gross margin percentage was 76.2%.",
+    "relevant_pages": [29, 30, 35, 42],
+    "ground_truth_contexts": [
+      "Services (1) 123,301 13 % 109,158 14 % 96,169",
+      "Services 76.2% 75.4% 73.9%"
+    ]
+  }
+]
