@@ -102,7 +102,7 @@ class Settings(BaseSettings):
     api_port: int = Field(default=8000, ge=1, le=65535, description="FastAPI bind port.")
     api_base_url: str = Field(
         default="http://127.0.0.1:8000",
-        description="Base URL used by the Streamlit frontend to reach FastAPI.",
+        description="Base URL used by the frontend to reach FastAPI.",
     )
     log_level: ValidLogLevel = Field(
         default="INFO",

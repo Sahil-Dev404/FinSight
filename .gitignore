@@ -32,4 +32,7 @@ data/processed/*
 data/chroma_db/
 data/*.db
 data/*.sqlite*
+# Logs and React build artifacts
 logs/
+node_modules/
+frontend/dist/

@@ -1,12 +1,12 @@
 # FinSight — AI-Powered Investor Intelligence Platform (Phase 1)
 
-FinSight is a modular Retrieval-Augmented Generation (RAG) financial research assistant built with **LangChain**, **FastAPI**, **ChromaDB**, **Hugging Face Sentence Transformers**, **Google Gemini**, and **Streamlit**.
+FinSight is a modular Retrieval-Augmented Generation (RAG) financial research assistant built with **LangChain**, **FastAPI**, **ChromaDB**, **Hugging Face Sentence Transformers**, **Google Gemini**, and **React (Vite + TypeScript)**.
 
 ## Features (Phase 1)
 - **PDF Ingestion Pipeline:** Upload annual reports, quarterly filings, and earnings call transcripts with `pypdf` extraction, non-destructive financial preprocessing, `RecursiveCharacterTextSplitter` chunking (`1000` chars / `200` overlap), and SHA-256 duplicate prevention.
 - **Persistent Semantic Search:** Local `sentence-transformers/all-MiniLM-L6-v2` embeddings stored persistently in ChromaDB (`data/chroma_db/`) with metadata filtering (`company_name`, `financial_year`, `document_type`).
 - **Grounded Gemini Q&A & Citations:** LangChain LCEL pipeline with conversational follow-up query rewriting, prompt-injection defense (`<retrieved_context>` isolation), verifiable `[document_name, Page X]` citations, and expandable retrieved chunk inspection.
-- **REST API + Streamlit UI:** Clean separation between FastAPI (`app/`) and Streamlit (`frontend/`), backed by SQLite metadata/history tracking (`data/finsight.db`).
+- **REST API + React UI:** Clean separation between FastAPI (`app/`) and React (`frontend/`), backed by SQLite metadata/history tracking (`data/finsight.db`).
 - **Evaluation & Testing:** Automated `pytest` suite plus retrieval (`Precision@K`, `Recall@K`, `MRR`) and `RAGAS` evaluation scripts.
 
 ---
@@ -27,9 +27,12 @@ FinSight/
 │   ├── services/                # document_service.py, chat_service.py
 │   └── vectorstore/             # vector_db.py, retriever.py (ChromaDB)
 ├── frontend/
-│   ├── app.py                   # Streamlit dashboard
-│   ├── components/              # sidebar.py, document_upload.py, chat_interface.py
-│   └── utils/api_client.py      # REST client communicating with FastAPI
+│   ├── package.json             # Vite + React + TypeScript dependencies
+│   └── src/
+│       ├── App.tsx              # Main dashboard layout & tabs
+│       ├── components/          # Sidebar.tsx, DocumentUpload.tsx, ChatInterface.tsx
+│       ├── services/apiClient.ts# REST client communicating with FastAPI
+│       └── types/api.ts         # TypeScript request/response interfaces
 ├── evaluation/                  # test_questions.json, evaluate_retrieval.py, evaluate_rag.py
 ├── tests/                       # test_ingestion.py, test_retrieval.py, test_rag.py
 ├── scripts/ingest_documents.py  # Batch CLI ingestion for data/raw/
@@ -76,11 +79,13 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 - API Docs (Swagger UI): `http://127.0.0.1:8000/docs`
 - Health Check: `http://127.0.0.1:8000/health`
 
-### 3. Start the Streamlit Frontend (in a second terminal)
+### 3. Start the React Frontend (in a second terminal)
 ```bash
-streamlit run frontend/app.py --server.port 8501
+cd frontend
+npm install
+npm run dev
 ```
-- Dashboard URL: `http://127.0.0.1:8501`
+- Dashboard URL: `http://127.0.0.1:5173`
 
 ---
 
