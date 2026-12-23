@@ -1,0 +1,38 @@
+PROJECT TITLE
+FinSight — AI-Powered Investor Intelligence Platform (RAG Financial Research Assistant)
+
+OVERVIEW
+FinSight is a full-stack Retrieval-Augmented Generation (RAG) financial research platform built to help investors, equity analysts, and finance students analyze complex corporate disclosures using natural language. Users can upload multiple financial PDFs—such as annual reports (Form 10-K), quarterly filings (Form 10-Q), and earnings call transcripts—and immediately search across them, filter by company, reporting year, or document type, and ask multi-turn follow-up questions.
+
+Designed with a decoupled React + TypeScript frontend and a modular FastAPI + LangChain backend, FinSight pairs local Hugging Face embeddings (sentence-transformers/all-MiniLM-L6-v2) and persistent ChromaDB vector storage with Google Gemini to produce grounded answers. Every response is strictly constrained to retrieved document passages, guarded against prompt injection, and backed by verifiable source citations (document name, exact page number, relevance score, and quoted excerpt) plus full retrieved-chunk inspection so users can audit every figure.
+
+PROBLEM SOLVED
+Understanding a company's financial health or comparing competitors requires sifting through hundreds of pages of annual reports, income statements, balance sheets, tax footnotes, and management commentary. Reading these filings manually is slow and error-prone, while traditional Ctrl+F keyword searches miss semantic relationships—for instance, searching for "what drove revenue growth" fails when a filing phrases it as "net sales increased primarily due to higher Pro model demand." At the same time, sending raw questions to a standalone LLM without document grounding risks hallucinated financial numbers and unverifiable claims.
+
+FinSight solves these challenges end-to-end by:
+1. Automating PDF validation, non-destructive financial text cleaning, overlapping chunking, and SHA-256 duplicate prevention while preserving exact page boundaries.
+2. Indexing chunks locally in persistent ChromaDB with structured metadata so multi-company and multi-year queries retrieve only relevant passages.
+3. Enforcing evidence-based generation with conversational follow-up query rewriting, explicit insufficient-evidence refusals when data is missing, and verifiable page-level citations for every answer.
+
+KEY FEATURES
+- Multi-Document PDF Ingestion: Validates PDFs (extension, size limit, %PDF- header), prevents duplicate uploads via SHA-256 hashing, cleans extraction noise without altering numbers/percentages/tables, and splits text into overlapping 1,000-character chunks (200-char overlap) linked to exact 1-based page numbers.
+- Persistent Semantic Search & Filtering: Generates local 384-dim embeddings (all-MiniLM-L6-v2) stored in persistent ChromaDB with dynamic metadata filters (Company, Financial Year, Document Type, Top-K) and synchronized deletion across SQLite, ChromaDB, and disk.
+- Conversational RAG & Verifiable Citations: Uses LangChain (LCEL) and Google Gemini (gemini-3.5-flash-lite) with follow-up query rewriting, prompt-injection isolation (<retrieved_context>), inline + expandable page citations, and full retrieved chunk inspection.
+- Decoupled Full-Stack Architecture: FastAPI REST backend with Pydantic validation and SQLite session/document tracking, paired with a clean React + TypeScript dashboard.
+- Testing & Evaluation: Automated Pytest suite plus retrieval benchmarking (Precision@K, Recall@K, MRR, latency) and a RAGAS evaluation pipeline.
+
+TECH STACK
+- Backend & API: Python, FastAPI, Uvicorn, Pydantic, SQLAlchemy (SQLite)
+- AI & Retrieval: LangChain (LCEL), Google Gemini API, Hugging Face Sentence Transformers (all-MiniLM-L6-v2), ChromaDB, PyPDF
+- Frontend: React, TypeScript, Vite
+- Testing & Evaluation: Pytest, RAGAS
+
+VERIFIED METRICS & BENCHMARKS
+- Indexed Corpus: 1,393 vector chunks across 298 pages (Apple & NVIDIA annual reports)
+- Retrieval Benchmark (8 verified Apple 10-K queries, Top-K = 5): 15.04 ms average retrieval latency, 0.6875 MRR, 47.92% Recall@5
+- Automated Tests: 10/10 Pytest unit & integration tests passing; TypeScript + Vite production build passing with zero errors
+
+FUTURE ROADMAP
+- Hybrid search (BM25 + dense embeddings) and cross-encoder reranking
+- Table-aware PDF parsing and multi-company query decomposition
+- Streaming responses, GraphRAG knowledge graph, and LangGraph agentic financial tools
